@@ -71,9 +71,11 @@
             <div class="container about-grid">
                 <div class="prose">
                     <p class="section-kicker">Tentang kami</p>
-                    <h2>Tentang KMMK</h2>
-                    <p>KMMK Universitas Padjadjaran merupakan organisasi yang berfokus pada pembinaan nilai-nilai keislaman, pengembangan karakter, dan pengabdian masyarakat.</p>
-                    <p>Melalui berbagai program kerja unggulan, kami berkomitmen untuk mencetak generasi muslim yang berakhlak mulia dan profesional di bidangnya. Kami hadir sebagai simpul kolaborasi yang menyatukan dakwah kampus dalam satu pergerakan yang harmonis.</p>
+                    <h2 id="publicNama">Tentang KMMK</h2>
+                    <p id="publicDeskripsi">
+                        Memuat informasi organisasi...
+                    </p>
+                    <p id="publicSejarah" hidden></p>
                 </div>
                 <div class="media-frame">
                     <video controls preload="metadata" playsinline poster="assets/img/bg-masjid.jpg" data-placeholder-path="assets/video/video-profile.mp4" aria-label="Video profil KMMK Unpad">
@@ -94,19 +96,13 @@
                 <div class="values-grid">
                     <article class="panel">
                         <h3>Visi Kami</h3>
-                        <ul class="vision-list">
-                            <li>
-                                <strong>Rumah Bertumbuh</strong>
-                                <p>KMMK sebagai tempat yang nyaman dan kondusif bagi pengurusnya untuk bertumbuh mengembangkan potensi dirinya.</p>
-                            </li>
-                            <li>
-                                <strong>Motor Penggerak</strong>
-                                <p>Menjadi inisiator kebaikan yang menggerakkan banyak massa sebagai lembaga dakwah terbesar di Unpad.</p>
-                            </li>
-                            <li>
-                                <strong>Sinergi &amp; Berdaya</strong>
-                                <p>Menjalin hubungan kuat dan sinergis dengan stakeholder, serta menjadi lembaga yang kompeten, profesional, dan berintegritas.</p>
-                            </li>
+                        <p id="publicVisi">Memuat visi organisasi...</p>
+                    </article>
+
+                    <article class="panel">
+                        <h3>Misi Kami</h3>
+                        <ul class="mission-list" id="publicMisi">
+                            <li>Memuat misi organisasi...</li>
                         </ul>
                     </article>
                     <article class="panel">
@@ -135,6 +131,6 @@
         </div>
     </footer>
     <script src="script.js"></script>
-    <script type="module" src="./js/test-supabase.js"></script>
+    <script type="module" src="./js/public.js"></script>
 </body>
 </html>

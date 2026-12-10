@@ -1,0 +1,16 @@
+/* Import font dari Google Fonts (sudah di HTML, tapi ini untuk deklarasi kelas custom) */
+.font-poppins {
+    font-family: 'Poppins', sans-serif;
+}
+
+.font-playfair {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Memperhalus tampilan efek glassmorphism */
+.backdrop-blur-sm {
+    backdrop-filter: blur(4px);
+}
+.backdrop-blur-md {
+    backdrop-filter: blur(8px);
+}

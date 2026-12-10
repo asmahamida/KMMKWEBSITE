@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Staff | KMMK CMS</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <h2>KMMK CMS</h2>
+            <p>Content Management System</p>
+
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="staff.html">Data Staff</a>
+                <a href="dashboard.html#organisasi">Struktur Organisasi</a>
+                <a href="dashboard.html#program">Program Kerja</a>
+                <a href="dashboard.html#kegiatan">Dokumentasi Kegiatan</a>
+                <a href="dashboard.html#prestasi">Prestasi</a>
+                <a href="dashboard.html#profil">Profil Organisasi</a>
+            </nav>
+
+            <button id="logoutButton">Logout</button>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <div>
+                    <h1>Data Staff</h1>
+                    <p>Kelola seluruh data pengurus KMMK.</p>
+                </div>
+            </header>
+
+            <section class="welcome">
+                <h2>Tambah Staff</h2>
+
+                <form id="staffForm">
+                    <input type="hidden" id="staffId">
+
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="nama" required>
+
+                    <label>Divisi</label>
+                    <select id="divisi">
+                        <option value="">Pilih Divisi</option>
+                    </select>
+
+                    <label>Jabatan</label>
+                    <select id="jabatan">
+                        <option value="">Pilih Jabatan</option>
+                    </select>
+
+                    <label>Fakultas</label>
+                    <input type="text" id="fakultas">
+
+                    <label>Program Studi</label>
+                    <input type="text" id="prodi">
+
+                    <label>Angkatan</label>
+                    <input type="text" id="angkatan">
+
+                    <label>Email</label>
+                    <input type="email" id="email">
+
+                    <label>Instagram</label>
+                    <input type="text" id="instagram">
+
+                    <label>Deskripsi</label>
+                    <textarea id="deskripsi"></textarea>
+
+                    <label>Foto Staff</label>
+                    <input type="file" id="foto" accept="image/png,image/jpeg,image/webp">
+
+                    <label>Urutan Tampilan</label>
+                    <input type="number" id="urutan" value="0">
+
+                    <label>
+                        <input type="checkbox" id="aktif" checked>
+                        Staff Aktif
+                    </label>
+
+                    <label>
+                        <input type="checkbox" id="publikasi" checked>
+                        Tampilkan di Website
+                    </label>
+
+                    <button type="submit" id="submitButton">
+                        Simpan Staff
+                    </button>
+
+                    <button type="button" id="cancelButton">
+                        Batal Edit
+                    </button>
+                </form>
+
+                <p id="message"></p>
+            </section>
+
+            <section class="welcome">
+                <h2>Daftar Staff</h2>
+                <input type="search" id="searchStaff"
+                    placeholder="Cari nama staff...">
+
+                <div style="overflow-x:auto">
+                    <table width="100%" cellpadding="10">
+                        <thead>
+                            <tr>
+                                <th>Foto</th>
+                                <th>Nama</th>
+                                <th>Divisi</th>
+                                <th>Jabatan</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="staffList"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="../js/staff.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Organisasi | KMMK CMS</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="dashboard">
+    <aside class="sidebar">
+        <h2>KMMK CMS</h2>
+        <p>Content Management System</p>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="staff.html">Data Staff</a>
+            <a href="organisasi.html">Struktur Organisasi</a>
+            <a href="program.html">Program Kerja</a>
+            <a href="kegiatan.html">Dokumentasi Kegiatan</a>
+            <a href="prestasi.html">Prestasi</a>
+            <a href="profil.html">Profil Organisasi</a>
+        </nav>
+        <button id="logoutButton">Logout</button>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <div>
+                <h1>Profil Organisasi</h1>
+                <p>Kelola informasi dan identitas organisasi KMMK.</p>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <h2>Informasi Organisasi</h2>
+            <form id="profilForm" class="cms-form">
+                <label>Nama Organisasi</label>
+                <input type="text" id="namaOrganisasi" required>
+
+                <label>Deskripsi Organisasi</label>
+                <textarea id="deskripsiOrganisasi" required></textarea>
+
+                <label>Visi</label>
+                <textarea id="visiOrganisasi"></textarea>
+
+                <label>Misi</label>
+                <textarea id="misiOrganisasi"></textarea>
+
+                <label>Sejarah</label>
+                <textarea id="sejarahOrganisasi"></textarea>
+
+                <label>Logo Organisasi</label>
+                <input type="file" id="logoOrganisasi" accept="image/jpeg,image/png,image/webp">
+
+                <label>Email Organisasi</label>
+                <input type="email" id="emailOrganisasi">
+
+                <label>Instagram</label>
+                <input type="text" id="instagramOrganisasi">
+
+                <label>Alamat / Lokasi</label>
+                <textarea id="alamatOrganisasi"></textarea>
+
+                <button type="submit">Simpan Profil</button>
+            </form>
+            <p id="profilMessage"></p>
+        </section>
+    </main>
+</div>
+<script type="module" src="../js/profil.js"></script>
+</body>
+</html>

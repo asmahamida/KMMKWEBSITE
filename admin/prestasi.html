@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prestasi | KMMK CMS</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="dashboard">
+    <aside class="sidebar">
+        <h2>KMMK CMS</h2>
+        <p>Content Management System</p>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="staff.html">Data Staff</a>
+            <a href="organisasi.html">Struktur Organisasi</a>
+            <a href="program.html">Program Kerja</a>
+            <a href="kegiatan.html">Dokumentasi Kegiatan</a>
+            <a href="prestasi.html">Prestasi</a>
+            <a href="profil.html">Profil Organisasi</a>
+        </nav>
+        <button id="logoutButton">Logout</button>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <div>
+                <h1>Prestasi</h1>
+                <p>Kelola pencapaian dan penghargaan KMMK.</p>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <h2>Tambah Prestasi</h2>
+            <form id="prestasiForm" class="cms-form">
+                <input type="hidden" id="prestasiId">
+                <label>Nama Prestasi</label>
+                <input type="text" id="namaPrestasi" required>
+                <label>Penerima / Peraih</label>
+                <input type="text" id="penerimaPrestasi">
+                <label>Penyelenggara</label>
+                <input type="text" id="penyelenggaraPrestasi">
+                <label>Tingkat</label>
+                <select id="tingkatPrestasi">
+                    <option value="">Pilih Tingkat</option>
+                    <option value="internal">Internal</option>
+                    <option value="kabupaten_kota">Kabupaten/Kota</option>
+                    <option value="provinsi">Provinsi</option>
+                    <option value="nasional">Nasional</option>
+                    <option value="internasional">Internasional</option>
+                </select>
+                <label>Tanggal</label>
+                <input type="date" id="tanggalPrestasi">
+                <label>Deskripsi</label>
+                <textarea id="deskripsiPrestasi"></textarea>
+                <label>Foto / Sertifikat</label>
+                <input type="file" id="fotoPrestasi" accept="image/jpeg,image/png,image/webp">
+                <label><input type="checkbox" id="prestasiPublikasi" checked> Tampilkan di website</label>
+                <button type="submit">Simpan Prestasi</button>
+            </form>
+            <p id="prestasiMessage"></p>
+        </section>
+
+        <section class="welcome">
+            <h2>Daftar Prestasi</h2>
+            <input type="search" id="cariPrestasi" placeholder="Cari prestasi...">
+            <table width="100%">
+                <thead>
+                    <tr><th>Nama Prestasi</th><th>Penerima</th><th>Tingkat</th><th>Tanggal</th><th>Aksi</th></tr>
+                </thead>
+                <tbody id="prestasiList"></tbody>
+            </table>
+        </section>
+    </main>
+</div>
+<script type="module" src="../js/prestasi.js"></script>
+</body>
+</html>

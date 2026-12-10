@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Struktur Organisasi | KMMK CMS</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="dashboard">
+    <aside class="sidebar">
+        <h2>KMMK CMS</h2>
+        <p>Content Management System</p>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="staff.html">Data Staff</a>
+            <a href="organisasi.html">Struktur Organisasi</a>
+            <a href="program.html">Program Kerja</a>
+            <a href="kegiatan.html">Dokumentasi Kegiatan</a>
+            <a href="prestasi.html">Prestasi</a>
+            <a href="profil.html">Profil Organisasi</a>
+        </nav>
+        <button id="logoutButton">Logout</button>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <div>
+                <h1>Struktur Organisasi</h1>
+                <p>Kelola divisi dan jabatan pengurus KMMK.</p>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <h2>Tambah Divisi</h2>
+            <form id="divisiForm" class="cms-form">
+                <input type="hidden" id="divisiId">
+                <label>Nama Divisi</label>
+                <input type="text" id="namaDivisi" required>
+                <label>Deskripsi</label>
+                <textarea id="deskripsiDivisi"></textarea>
+                <label>Urutan</label>
+                <input type="number" id="urutanDivisi" value="0">
+                <label><input type="checkbox" id="divisiAktif" checked> Aktif</label>
+                <button type="submit">Simpan Divisi</button>
+            </form>
+            <p id="divisiMessage"></p>
+        </section>
+
+        <section class="welcome">
+            <h2>Daftar Divisi</h2>
+            <table width="100%">
+                <thead>
+                    <tr><th>Nama Divisi</th><th>Deskripsi</th><th>Status</th><th>Aksi</th></tr>
+                </thead>
+                <tbody id="divisiList"></tbody>
+            </table>
+        </section>
+
+        <section class="welcome">
+            <h2>Tambah Jabatan</h2>
+            <form id="jabatanForm" class="cms-form">
+                <input type="hidden" id="jabatanId">
+                <label>Nama Jabatan</label>
+                <input type="text" id="namaJabatan" required>
+                <label>Divisi</label>
+                <select id="jabatanDivisi">
+                    <option value="">Jabatan Umum</option>
+                </select>
+                <label>Atasan Langsung</label>
+                <select id="atasanJabatan">
+                    <option value="">Tidak ada</option>
+                </select>
+                <label>Urutan</label>
+                <input type="number" id="urutanJabatan" value="0">
+                <label><input type="checkbox" id="jabatanAktif" checked> Aktif</label>
+                <button type="submit">Simpan Jabatan</button>
+            </form>
+            <p id="jabatanMessage"></p>
+        </section>
+
+        <section class="welcome">
+            <h2>Daftar Jabatan</h2>
+            <table width="100%">
+                <thead>
+                    <tr><th>Jabatan</th><th>Divisi</th><th>Atasan</th><th>Aksi</th></tr>
+                </thead>
+                <tbody id="jabatanList"></tbody>
+            </table>
+        </section>
+    </main>
+</div>
+<script type="module" src="../js/organisasi.js"></script>
+</body>
+</html>

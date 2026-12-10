@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dokumentasi Kegiatan | KMMK CMS</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="dashboard">
+    <aside class="sidebar">
+        <h2>KMMK CMS</h2>
+        <p>Content Management System</p>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="staff.html">Data Staff</a>
+            <a href="organisasi.html">Struktur Organisasi</a>
+            <a href="program.html">Program Kerja</a>
+            <a href="kegiatan.html">Dokumentasi Kegiatan</a>
+            <a href="prestasi.html">Prestasi</a>
+            <a href="profil.html">Profil Organisasi</a>
+        </nav>
+        <button id="logoutButton">Logout</button>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <div>
+                <h1>Dokumentasi Kegiatan</h1>
+                <p>Kelola informasi dan dokumentasi kegiatan KMMK.</p>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <h2>Tambah Kegiatan</h2>
+            <form id="kegiatanForm" class="cms-form">
+                <input type="hidden" id="kegiatanId">
+                <label>Nama Kegiatan</label>
+                <input type="text" id="namaKegiatan" required>
+                <label>Deskripsi</label>
+                <textarea id="deskripsiKegiatan"></textarea>
+                <label>Tanggal Kegiatan</label>
+                <input type="date" id="tanggalKegiatan">
+                <label>Lokasi</label>
+                <input type="text" id="lokasiKegiatan">
+                <label>Foto Sampul</label>
+                <input type="file" id="fotoKegiatan" accept="image/jpeg,image/png,image/webp">
+                <label><input type="checkbox" id="kegiatanPublikasi" checked> Tampilkan di website</label>
+                <button type="submit">Simpan Kegiatan</button>
+            </form>
+            <p id="kegiatanMessage"></p>
+        </section>
+
+        <section class="welcome">
+            <h2>Daftar Kegiatan</h2>
+            <input type="search" id="cariKegiatan" placeholder="Cari kegiatan...">
+            <table width="100%">
+                <thead>
+                    <tr><th>Foto</th><th>Nama Kegiatan</th><th>Tanggal</th><th>Lokasi</th><th>Aksi</th></tr>
+                </thead>
+                <tbody id="kegiatanList"></tbody>
+            </table>
+        </section>
+    </main>
+</div>
+<script type="module" src="../js/kegiatan.js"></script>
+</body>
+</html>

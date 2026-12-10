@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin | KMMK</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <h2>KMMK CMS</h2>
+            <p>Content Management System</p>
+
+            <nav>
+                <a href="#overview">Dashboard</a>
+                <a href="staff.html">Data Staff</a>
+                <a href="organisasi.html">Struktur Organisasi</a>
+                <a href="program.html">Program Kerja</a>
+                <a href="kegiatan.html">Dokumentasi Kegiatan</a>
+                <a href="prestasi.html">Prestasi</a>
+                <a href="profil.html">Profil Organisasi</a>
+            </nav>
+
+            <button id="logoutButton">Logout</button>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Selamat datang di CMS KMMK!</p>
+                </div>
+                <div id="adminInfo">Memuat akun...</div>
+            </header>
+
+            <section id="overview">
+                <h2>Ringkasan Website</h2>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <h3>Total Staff</h3>
+                        <p id="staffCount">-</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Divisi</h3>
+                        <p id="divisiCount">-</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Program Kerja</h3>
+                        <p id="programCount">-</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Prestasi</h3>
+                        <p id="prestasiCount">-</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="welcome">
+                <h2>Pengelolaan Konten</h2>
+                <p>
+                    Gunakan menu di sebelah kiri untuk mengelola
+                    informasi dan konten website KMMK.
+                </p>
+                <p id="dashboardMessage"></p>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="../js/dashboard.js"></script>
+</body>
+</html>

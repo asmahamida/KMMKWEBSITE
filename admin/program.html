@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program Kerja | KMMK CMS</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="dashboard">
+    <aside class="sidebar">
+        <h2>KMMK CMS</h2>
+        <p>Content Management System</p>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="staff.html">Data Staff</a>
+            <a href="organisasi.html">Struktur Organisasi</a>
+            <a href="program.html">Program Kerja</a>
+            <a href="kegiatan.html">Dokumentasi Kegiatan</a>
+            <a href="prestasi.html">Prestasi</a>
+            <a href="profil.html">Profil Organisasi</a>
+        </nav>
+        <button id="logoutButton">Logout</button>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <div>
+                <h1>Program Kerja</h1>
+                <p>Kelola daftar program kerja KMMK.</p>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <h2>Tambah Program Kerja</h2>
+            <form id="programForm" class="cms-form">
+                <input type="hidden" id="programId">
+                <label>Nama Program</label>
+                <input type="text" id="namaProgram" required>
+                <label>Divisi Penanggung Jawab</label>
+                <select id="programDivisi">
+                    <option value="">Pilih Divisi</option>
+                </select>
+                <label>Deskripsi Program</label>
+                <textarea id="deskripsiProgram" required></textarea>
+                <label>Tanggal Mulai</label>
+                <input type="date" id="tanggalMulai">
+                <label>Tanggal Selesai</label>
+                <input type="date" id="tanggalSelesai">
+                <label>Status</label>
+                <select id="statusProgram">
+                    <option value="rencana">Rencana</option>
+                    <option value="berjalan">Berjalan</option>
+                    <option value="selesai">Selesai</option>
+                </select>
+                <label><input type="checkbox" id="programPublikasi" checked> Tampilkan di website</label>
+                <button type="submit">Simpan Program</button>
+            </form>
+            <p id="programMessage"></p>
+        </section>
+
+        <section class="welcome">
+            <h2>Daftar Program Kerja</h2>
+            <input type="search" id="cariProgram" placeholder="Cari program kerja...">
+            <table width="100%">
+                <thead>
+                    <tr><th>Nama Program</th><th>Divisi</th><th>Periode</th><th>Status</th><th>Aksi</th></tr>
+                </thead>
+                <tbody id="programList"></tbody>
+            </table>
+        </section>
+    </main>
+</div>
+<script type="module" src="../js/program.js"></script>
+</body>
+</html>

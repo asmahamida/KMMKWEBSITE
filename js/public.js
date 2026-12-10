@@ -2,75 +2,58 @@
 import { supabase } from "./supabase.js";
 
 async function loadPublicProfile() {
-    const { data, error } = await supabase
-        .from("profil_organisasi")
-        .select(`
-            nama_organisasi,
-            deskripsi,
-            visi,
-            misi,
-            sejarah
-        `)
-        .eq("is_published", true)
-        .order("created_at", { ascending: true })
-        .limit(1)
-        .maybeSingle();
-
-    if (error) {
-        console.error("Gagal memuat profil:", error.message);
-        return;
-    }
-
-    if (!data) {
-        console.warn("Profil organisasi belum dipublikasikan.");
-        return;
-    }
-
-    // Nama organisasi
-    const nama = document.getElementById("publicNama");
-    if (nama) {
-        nama.textContent = data.nama_organisasi || "Tentang KMMK";
-    }
-
-    // Deskripsi
     const deskripsi = document.getElementById("publicDeskripsi");
-    if (deskripsi) {
-        deskripsi.textContent = data.deskripsi || "";
-    }
+    const visi = document.getElementById("publicVisi");
+    const misi = document.getElementById("publicMisi");
 
-    // Sejarah
-    const sejarah = document.getElementById("publicSejarah");
-    if (sejarah) {
+    try {
+        deskripsi.textContent = "Menghubungkan ke database...";
+
+        const { data, error } = await supabase
+            .from("profil_organisasi")
+            .select("*")
+            .eq("is_published", true)
+            .limit(1)
+            .maybeSingle();
+
+        if (error) throw error;
+
+        if (!data) {
+            deskripsi.textContent =
+                "Data profil tidak ditemukan atau belum dipublikasikan.";
+            return;
+        }
+
+        document.getElementById("publicNama").textContent =
+            data.nama_organisasi || "Tentang KMMK";
+
+        deskripsi.textContent = data.deskripsi || "";
+
+        const sejarah = document.getElementById("publicSejarah");
         sejarah.textContent = data.sejarah || "";
         sejarah.hidden = !data.sejarah;
-    }
 
-    // Visi
-    const visi = document.getElementById("publicVisi");
-    if (visi) {
         visi.textContent = data.visi || "Visi belum tersedia.";
-    }
 
-    // Misi
-    const misi = document.getElementById("publicMisi");
-    if (misi) {
         misi.innerHTML = "";
 
-        const daftarMisi = Array.isArray(data.misi)
-            ? data.misi
-            : [];
+        const daftarMisi = Array.isArray(data.misi) ? data.misi : [];
+
+        daftarMisi.forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            misi.appendChild(li);
+        });
 
         if (daftarMisi.length === 0) {
-            const li = document.createElement("li");
-            li.textContent = "Misi belum tersedia.";
-            misi.appendChild(li);
-        } else {
-            daftarMisi.forEach((isi) => {
-                const li = document.createElement("li");
-                li.textContent = isi;
-                misi.appendChild(li);
-            });
+            misi.textContent = "Misi belum tersedia.";
         }
+
+    } catch (error) {
+        console.error("PUBLIC PROFILE ERROR:", error);
+
+        deskripsi.textContent =
+            "ERROR DATABASE: " + error.message;
     }
 }
 

@@ -1,163 +1,138 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08090a">
     <title>KMMK Universitas Padjadjaran</title>
-    
-    <!-- Font Asli Permintaan Anda: Caudex & Manrope -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caudex:ital,wght@0,400;0,700;1,400;1,700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Manrope"', 'sans-serif'],
-                        serif: ['"Caudex"', 'serif'],
-                    },
-                    colors: {
-                        gold: '#d4af37', /* Emas premium */
-                        dark: '#0a0a0a', /* Hitam pekat background utama */
-                        card: '#151515', /* Hitam abu untuk kotak/card */
-                    }
-                }
-            }
-        }
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-dark text-gray-300 antialiased selection:bg-gold selection:text-dark">
-
-    <!-- NAVBAR UNIVERSAL (Gunakan ini di semua file HTML) -->
-    <nav class="bg-black/80 backdrop-blur-lg border-b border-white/10 sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-6 lg:px-10 py-5 flex justify-between items-center">
-            <!-- Logo -->
-            <a href="index.html" class="flex items-center gap-3">
-                <img src="assets/img/logo-kmmk.png" alt="Logo KMMK" class="h-10">
+<body>
+    <a class="skip-link" href="#main-content">Lewati ke konten</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html" aria-label="KMMK Universitas Padjadjaran, beranda">
+                <img src="assets/img/logo-kmmk.png" alt="KMMK Universitas Padjadjaran">
             </a>
-
-            <!-- Menu Desktop -->
-            <ul class="hidden md:flex gap-10 items-center text-sm font-medium text-gray-300">
-                <li><a href="index.html" class="hover:text-gold transition-colors duration-300">Home</a></li>
-                
-                <!-- Dropdown About Us -->
-                <li class="relative group py-2">
-                    <span class="cursor-pointer hover:text-gold transition-colors duration-300">About Us</span>
-                    <div class="absolute hidden group-hover:block top-full left-0 bg-[#121212] border border-white/10 shadow-2xl min-w-[200px] py-2 mt-1 rounded-md">
-                        <a href="about.html" class="block px-5 py-3 hover:bg-white/5 hover:text-gold transition-colors text-sm">Organigram & Kabinet</a>
+            <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="primary-nav" data-menu-toggle>
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="site-nav" id="primary-nav" aria-label="Navigasi utama" data-site-nav>
+                <a class="nav-link" href="index.html" data-page="index.html">Beranda</a>
+                <div class="nav-group" data-dropdown>
+                    <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="about-menu" data-dropdown-trigger>
+                        Tentang <span class="nav-chevron" aria-hidden="true"></span>
+                    </button>
+                    <div class="nav-submenu" id="about-menu">
+                        <a href="about.html" data-page="about.html">Organigram &amp; Kabinet</a>
+                        <a href="dept.html" data-page="dept.html">Profil Departemen</a>
                     </div>
-                </li>
-
-                <!-- Dropdown Information -->
-                <li class="relative group py-2">
-                    <span class="cursor-pointer hover:text-gold transition-colors duration-300">Information</span>
-                    <div class="absolute hidden group-hover:block top-full left-0 bg-[#121212] border border-white/10 shadow-2xl min-w-[240px] py-2 mt-1 rounded-md">
-                        <a href="prestasi.html" class="block px-5 py-3 hover:bg-white/5 hover:text-gold transition-colors text-sm">Prestasi</a>
-                        <a href="ldf.html" class="block px-5 py-3 hover:bg-white/5 hover:text-gold transition-colors text-sm">Lembaga Dakwah Fakultas</a>
-                        <a href="sop.html" class="block px-5 py-3 hover:bg-white/5 hover:text-gold transition-colors text-sm">SOP Media Partner</a>
-                        <a href="https://docs.google.com/spreadsheets/d/LINK_SPREADSHEET" target="_blank" class="block px-5 py-3 hover:bg-white/5 hover:text-gold transition-colors text-sm">Buku Alumni</a>
+                </div>
+                <div class="nav-group" data-dropdown>
+                    <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="information-menu" data-dropdown-trigger>
+                        Informasi <span class="nav-chevron" aria-hidden="true"></span>
+                    </button>
+                    <div class="nav-submenu" id="information-menu">
+                        <a href="prestasi.html" data-page="prestasi.html">Prestasi</a>
+                        <a href="ldf.html" data-page="ldf.html">Lembaga Dakwah Fakultas</a>
+                        <a href="sop.html" data-page="sop.html">SOP Media Partner</a>
+                        <a href="#" data-placeholder-link aria-label="Buku Alumni, tautan menyusul">Buku Alumni <span class="nav-note">tautan menyusul</span></a>
                     </div>
-                </li>
-
-                <li><a href="contact.html" class="hover:text-gold transition-colors duration-300">Contact Us</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <!-- HERO SECTION -->
-    <header class="relative min-h-[90vh] flex items-center justify-center text-center">
-        <!-- Background Image -->
-        <div class="absolute inset-0 bg-cover bg-center opacity-30" style="background-image: url('assets/img/bg-masjid.jpg');"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/80 to-transparent"></div>
-        
-        <div class="relative z-10 px-6 max-w-4xl mx-auto mt-10">
-            <span class="text-gold font-sans font-bold tracking-[0.3em] text-xs uppercase mb-4 block">Welcome to</span>
-            <h1 class="font-serif text-6xl md:text-8xl text-white font-bold italic mb-6 drop-shadow-lg">KMMK Unpad</h1>
-            <p class="text-lg md:text-xl text-gray-400 font-light mb-10 tracking-wide">Wadah pergerakan dan persaudaraan mahasiswa muslim<br>di lingkungan kampus.</p>
-            
-            <div class="flex flex-wrap justify-center gap-5">
-                <a href="#about" class="bg-gold text-dark px-8 py-3 text-sm font-bold uppercase tracking-wider hover:bg-white transition-colors rounded-sm">Kenali Kami</a>
-                <a href="https://drive.google.com/drive/folders/1aqBCDM0-a8_W3rrVnI66ZbAgRH9lXvrb" target="_blank" class="border border-white/30 bg-black/40 text-white px-8 py-3 text-sm font-bold uppercase tracking-wider hover:border-gold hover:text-gold transition-colors rounded-sm backdrop-blur-sm">Press Release</a>
-            </div>
+                </div>
+                <a class="nav-link" href="contact.html" data-page="contact.html">Kontak</a>
+            </nav>
         </div>
     </header>
 
-    <!-- TENTANG & VIDEO YOUTUBE -->
-    <section id="about" class="py-24 px-6 max-w-7xl mx-auto border-t border-white/5">
-        <div class="grid lg:grid-cols-2 gap-16 items-center">
+    <main class="page-main" id="main-content">
+        <section class="hero" aria-labelledby="home-title">
+            <div class="container hero__layout">
+                <div class="hero__content">
+                    <p class="eyebrow">Keluarga Mahasiswa Muslim Unpad</p>
+                    <h1 id="home-title"><span class="hero__title-line">Tumbuh bersama,</span><span class="hero__title-line">bergerak membawa</span><span class="hero__title-line">manfaat</span></h1>
+                    <p class="hero__lead">Wadah pergerakan dan persaudaraan mahasiswa muslim di lingkungan Universitas Padjadjaran.</p>
+                    <div class="actions">
+                        <a class="button button--primary" href="#about">Kenali KMMK</a>
+                        <a class="button button--secondary" href="https://drive.google.com/drive/folders/1aqBCDM0-a8_W3rrVnI66ZbAgRH9lXvrb" target="_blank" rel="noopener noreferrer">Press release</a>
+                    </div>
+                </div>
+                <figure class="hero__visual">
+                    <img src="assets/img/bg-masjid.jpg" alt="Gedung Masjid Raya Universitas Padjadjaran">
+                    <figcaption class="hero__caption"><span>Ruang tumbuh dan bertemu</span><span>Universitas Padjadjaran</span></figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section" id="about">
+            <div class="container about-grid">
+                <div class="prose">
+                    <p class="section-kicker">Tentang kami</p>
+                    <h2>Tentang KMMK</h2>
+                    <p>KMMK Universitas Padjadjaran merupakan organisasi yang berfokus pada pembinaan nilai-nilai keislaman, pengembangan karakter, dan pengabdian masyarakat.</p>
+                    <p>Melalui berbagai program kerja unggulan, kami berkomitmen untuk mencetak generasi muslim yang berakhlak mulia dan profesional di bidangnya. Kami hadir sebagai simpul kolaborasi yang menyatukan dakwah kampus dalam satu pergerakan yang harmonis.</p>
+                </div>
+                <div class="media-frame">
+                    <video controls preload="metadata" playsinline poster="assets/img/bg-masjid.jpg" data-placeholder-path="assets/video/video-profile.mp4" aria-label="Video profil KMMK Unpad">
+                        <source src="assets/video/video-profile.mp4" type="video/mp4">
+                        Browser ini belum mendukung pemutaran video.
+                    </video>
+                    <div class="video-note">Video profil KMMK Unpad</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--raised" aria-labelledby="vision-title">
+            <div class="container">
+                <div class="section-heading section-heading--center">
+                    <p class="section-kicker">Arah gerak</p>
+                    <h2 id="vision-title">Visi &amp; Misi</h2>
+                </div>
+                <div class="values-grid">
+                    <article class="panel">
+                        <h3>Visi Kami</h3>
+                        <ul class="vision-list">
+                            <li>
+                                <strong>Rumah Bertumbuh</strong>
+                                <p>KMMK sebagai tempat yang nyaman dan kondusif bagi pengurusnya untuk bertumbuh mengembangkan potensi dirinya.</p>
+                            </li>
+                            <li>
+                                <strong>Motor Penggerak</strong>
+                                <p>Menjadi inisiator kebaikan yang menggerakkan banyak massa sebagai lembaga dakwah terbesar di Unpad.</p>
+                            </li>
+                            <li>
+                                <strong>Sinergi &amp; Berdaya</strong>
+                                <p>Menjalin hubungan kuat dan sinergis dengan stakeholder, serta menjadi lembaga yang kompeten, profesional, dan berintegritas.</p>
+                            </li>
+                        </ul>
+                    </article>
+                    <article class="panel">
+                        <h3>Misi Kami</h3>
+                        <ul class="mission-list">
+                            <li><strong>Manajemen Profesional</strong>Menerapkan sistem kerja profesional dalam komunikasi, disiplin, dan tanggung jawab.</li>
+                            <li><strong>Lingkungan Suportif</strong>Mewujudkan lingkungan yang mendukung pertumbuhan potensi internal dengan pembinaan Islami terarah.</li>
+                            <li><strong>Berilmu &amp; Mengilmukan</strong>Mengembangkan budaya keilmuan dan menyebarkan ilmu yang informatif, aktual, dan mencerdaskan.</li>
+                            <li><strong>Simpul Kolaborasi</strong>Menyatukan dakwah kampus Unpad dalam satu pergerakan yang harmonis dan progresif.</li>
+                            <li><strong>Relevan &amp; Solutif</strong>Menghadirkan program kemanfaatan yang merespon kebutuhan dengan nyata.</li>
+                            <li><strong>Inisiator Kebaikan</strong>Terdepan dalam menginisiasi ragam kebaikan bersama LDF.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
             <div>
-                <h2 class="font-serif text-4xl text-white font-bold mb-6">Tentang KMMK</h2>
-                <div class="w-16 h-[2px] bg-gold mb-8"></div>
-                <p class="text-gray-400 leading-relaxed mb-6 text-justify font-light text-lg">
-                    KMMK Universitas Padjadjaran merupakan organisasi yang berfokus pada pembinaan nilai-nilai keislaman, pengembangan karakter, dan pengabdian masyarakat.
-                </p>
-                <p class="text-gray-400 leading-relaxed text-justify font-light text-lg">
-                    Melalui berbagai program kerja unggulan, kami berkomitmen untuk mencetak generasi muslim yang berakhlak mulia dan profesional di bidangnya. Kami hadir sebagai simpul kolaborasi yang menyatukan dakwah kampus dalam satu pergerakan yang harmonis.
-                </p>
+                <p class="footer-brand">KMMK Universitas Padjadjaran</p>
+                <p class="footer-tagline">#BenahiBersama</p>
             </div>
-            <!-- YOUTUBE IFRAME Beneran -->
-            <div class="w-full aspect-video rounded-lg overflow-hidden border border-white/10 shadow-2xl bg-black">
-                <!-- Ganti VIDEO_ID dengan ID YouTube Anda -->
-                <iframe class="w-full h-full" src="https://www.youtube.com/embed/VIDEO_ID_DISINI" title="KMMK Profile Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-        </div>
-    </section>
-
-    <!-- VISI & MISI -->
-    <section class="bg-card py-24 px-6 border-y border-white/5">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="font-serif text-4xl text-white font-bold mb-4">Visi & Misi</h2>
-                <div class="w-16 h-[2px] bg-gold mx-auto"></div>
-            </div>
-
-            <div class="grid md:grid-cols-2 gap-12 lg:gap-20">
-                <!-- VISI -->
-                <div class="bg-dark p-10 rounded-xl border border-white/5">
-                    <h3 class="font-serif text-2xl text-gold mb-8 border-b border-white/10 pb-4">Visi Kami</h3>
-                    <ul class="space-y-8">
-                        <li>
-                            <strong class="text-white text-lg font-serif block mb-2">Rumah Bertumbuh</strong>
-                            <p class="text-gray-400 text-sm leading-relaxed font-light">KMMK sebagai tempat yang nyaman dan kondusif bagi pengurusnya untuk bertumbuh mengembangkan potensi dirinya.</p>
-                        </li>
-                        <li>
-                            <strong class="text-white text-lg font-serif block mb-2">Motor Penggerak</strong>
-                            <p class="text-gray-400 text-sm leading-relaxed font-light">Menjadi inisiator kebaikan yang menggerakkan banyak massa sebagai lembaga dakwah terbesar di Unpad.</p>
-                        </li>
-                        <li>
-                            <strong class="text-white text-lg font-serif block mb-2">Sinergi & Berdaya</strong>
-                            <p class="text-gray-400 text-sm leading-relaxed font-light">Menjalin hubungan kuat dan sinergis dengan stakeholder, serta menjadi lembaga yang kompeten, profesional, dan berintegritas.</p>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- MISI -->
-                <div class="bg-dark p-10 rounded-xl border border-white/5">
-                    <h3 class="font-serif text-2xl text-gold mb-8 border-b border-white/10 pb-4">Misi Kami</h3>
-                    <ul class="space-y-5 text-gray-400 text-sm leading-relaxed font-light list-disc pl-5 marker:text-gold">
-                        <li><strong class="text-white font-medium">Manajemen Profesional:</strong> Menerapkan sistem kerja profesional dalam komunikasi, disiplin, dan tanggung jawab.</li>
-                        <li><strong class="text-white font-medium">Lingkungan Suportif:</strong> Mewujudkan lingkungan yang mendukung pertumbuhan potensi internal dengan pembinaan Islami terarah.</li>
-                        <li><strong class="text-white font-medium">Berilmu & Mengilmukan:</strong> Mengembangkan budaya keilmuan dan menyebarkan ilmu yang informatif, aktual, dan mencerdaskan.</li>
-                        <li><strong class="text-white font-medium">Simpul Kolaborasi:</strong> Menyatukan dakwah kampus Unpad dalam satu pergerakan yang harmonis dan progresif.</li>
-                        <li><strong class="text-white font-medium">Relevan & Solutif:</strong> Menghadirkan program kemanfaatan yang merespon kebutuhan dengan nyata.</li>
-                        <li><strong class="text-white font-medium">Inisiator Kebaikan:</strong> Terdepan dalam menginisiasi ragam kebaikan bersama LDF.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="bg-[#050505] text-white py-12 border-t border-white/5">
-        <div class="max-w-7xl mx-auto px-6 text-center">
-            <h2 class="font-serif text-2xl mb-3">KMMK Universitas Padjadjaran</h2>
-            <p class="text-gold text-sm mb-6 tracking-widest uppercase font-bold">#BenahiBersama</p>
-            <p class="text-gray-600 text-xs tracking-wide">&copy; 2026 KMMK Unpad. All rights reserved.</p>
+            <p class="footer-copy">&copy; <span data-current-year>2026</span> KMMK Unpad. All rights reserved.</p>
         </div>
     </footer>
-
+    <script src="script.js"></script>
 </body>
 </html>

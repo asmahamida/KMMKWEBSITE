@@ -2,20 +2,26 @@
 
 Proyek ini adalah pembuatan ulang antarmuka website KMMK Universitas Padjadjaran berdasarkan desain UI/UX terbaru.
 
-## 🚀 Teknologi yang Digunakan
+## Teknologi yang Digunakan
 - **HTML5**: Struktur semantik halaman.
-- **Tailwind CSS (CDN)**: Framework CSS untuk styling yang cepat dan responsif.
-- **Vanilla JavaScript**: Untuk interaktivitas menu dropdown.
-- **Custom CSS**: Untuk styling font khusus dan background image.
+- **CSS**: Design system responsif di `style.css`, tanpa framework CSS.
+- **Vanilla JavaScript**: Menu mobile, dropdown navigasi, status halaman, dan fallback media di `script.js`.
+- **Google Fonts**: Inter digunakan konsisten untuk judul dan teks antarmuka.
 
 ## 📂 Struktur Menu
-Sesuai dengan spesifikasi, website ini memiliki struktur navigasi berikut:
-- **Home**
-- **About Us**: Organigram, Profile tiap dept, alamat sekretariat.
-- **Information**: Prestasi, Lembaga Dakwah Fakultas, SOP Media Partner, Buku Alumni.
-- **Contact Us**
+Website memiliki halaman berikut:
+- `index.html`: Beranda, tentang KMMK, video profil, visi, dan misi.
+- `about.html`: Organigram dan profil pengurus/departemen.
+- `dept.html`: Profil Departemen Syiar.
+- `prestasi.html`: Prestasi dan pencapaian.
+- `ldf.html`: Jaringan Lembaga Dakwah Fakultas.
+- `sop.html`: SOP Media Partner.
+- `contact.html`: Informasi kontak dan sekretariat.
 
 ## 🛠️ Cara Menjalankan (Development)
-1. Clone atau download repositori ini.
-2. Pastikan file gambar background (masjid) dimasukkan ke dalam folder `assets/img/` dengan nama `bg-masjid.jpg`.
-3. Buka file `index.html` langsung di browser, atau gunakan ekstensi "Live Server" di VSCode untuk auto-reload.
+1. Buka folder proyek menggunakan VS Code.
+2. Jalankan `index.html` langsung di browser atau gunakan ekstensi Live Server.
+3. Jika foto belum tersedia, halaman menampilkan nama file yang perlu ditambahkan di `assets/img/`. Contohnya `fotoKetum.png`, `fotoSekjen.png`, `fotoKoorAkhwat.png`, `fotoHubeks.png`, `fotoSyiar.png`, `fotoSitiAminah.png`, `fotoFahmiReza.png`, dan `logoRohisqo.png`.
+4. Video profil menggunakan `assets/video/video-profile.mp4`; halaman menampilkan petunjuk file jika video tidak dapat dimuat.
+
+Tautan Buku Alumni di navigasi masih berupa placeholder. Ganti setelah URL spreadsheet final tersedia.

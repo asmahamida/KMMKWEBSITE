@@ -3,169 +3,121 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08090a">
     <title>Struktur Kepengurusan - KMMK Unpad</title>
-    
-    <!-- Font Asli Permintaan Anda: Caudex & Manrope -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caudex:ital,wght@0,400;0,700;1,400;1,700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Manrope"', 'sans-serif'],
-                        serif: ['"Caudex"', 'serif'],
-                    },
-                    colors: {
-                        gold: '#d4af37',
-                        dark: '#0a0a0a',
-                        card: '#121212', /* Abu sangat gelap untuk background card */
-                    }
-                }
-            }
-        }
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-dark text-gray-300 antialiased selection:bg-gold selection:text-dark">
-
-    <!-- NAVBAR UNIVERSAL (Sama persis dengan index.html) -->
-    <nav class="bg-black/80 backdrop-blur-lg border-b border-white/10 sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-6 lg:px-10 py-5 flex justify-between items-center">
-            <a href="index.html" class="flex items-center gap-3">
-                <img src="assets/img/logo-kmmk.png" alt="Logo KMMK" class="h-10">
-            </a>
-            <ul class="hidden md:flex gap-10 items-center text-sm font-medium text-gray-300">
-                <li><a href="index.html" class="hover:text-gold transition-colors duration-300">Home</a></li>
-                <li class="relative group py-2">
-                    <span class="text-gold cursor-pointer transition-colors duration-300">About Us</span>
-                    <div class="absolute hidden group-hover:block top-full left-0 bg-[#121212] border border-white/10 shadow-2xl min-w-[200px] py-2 mt-1 rounded-md">
-                        <a href="about.html" class="block px-5 py-3 bg-white/5 text-gold text-sm">Organigram & Kabinet</a>
-                    </div>
-                </li>
-                <li class="relative group py-2">
-                    <span class="cursor-pointer hover:text-gold transition-colors duration-300">Information</span>
-                    <div class="absolute hidden group-hover:block top-full left-0 bg-[#121212] border border-white/10 shadow-2xl min-w-[240px] py-2 mt-1 rounded-md">
-                        <a href="prestasi.html" class="block px-5 py-3 hover:bg-white/5 hover:text-gold transition-colors text-sm">Prestasi</a>
-                        <a href="ldf.html" class="block px-5 py-3 hover:bg-white/5 hover:text-gold transition-colors text-sm">Lembaga Dakwah Fakultas</a>
-                        <a href="sop.html" class="block px-5 py-3 hover:bg-white/5 hover:text-gold transition-colors text-sm">SOP Media Partner</a>
-                        <a href="#" class="block px-5 py-3 hover:bg-white/5 hover:text-gold transition-colors text-sm">Buku Alumni</a>
-                    </div>
-                </li>
-                <li><a href="contact.html" class="hover:text-gold transition-colors duration-300">Contact Us</a></li>
-            </ul>
+<body>
+    <a class="skip-link" href="#main-content">Lewati ke konten</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html" aria-label="KMMK Universitas Padjadjaran, beranda"><img src="assets/img/logo-kmmk.png" alt="KMMK Universitas Padjadjaran"></a>
+            <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="primary-nav" data-menu-toggle><span></span><span></span><span></span></button>
+            <nav class="site-nav" id="primary-nav" aria-label="Navigasi utama" data-site-nav>
+                <a class="nav-link" href="index.html" data-page="index.html">Beranda</a>
+                <div class="nav-group" data-dropdown>
+                    <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="about-menu" data-dropdown-trigger>Tentang <span class="nav-chevron" aria-hidden="true"></span></button>
+                    <div class="nav-submenu" id="about-menu"><a href="about.html" data-page="about.html">Organigram &amp; Kabinet</a><a href="dept.html" data-page="dept.html">Profil Departemen</a></div>
+                </div>
+                <div class="nav-group" data-dropdown>
+                    <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="information-menu" data-dropdown-trigger>Informasi <span class="nav-chevron" aria-hidden="true"></span></button>
+                    <div class="nav-submenu" id="information-menu"><a href="prestasi.html" data-page="prestasi.html">Prestasi</a><a href="ldf.html" data-page="ldf.html">Lembaga Dakwah Fakultas</a><a href="sop.html" data-page="sop.html">SOP Media Partner</a><a href="#" data-placeholder-link aria-label="Buku Alumni, tautan menyusul">Buku Alumni <span class="nav-note">tautan menyusul</span></a></div>
+                </div>
+                <a class="nav-link" href="contact.html" data-page="contact.html">Kontak</a>
+            </nav>
         </div>
-    </nav>
-
-    <!-- HEADER TITLE -->
-    <header class="py-20 text-center border-b border-white/5">
-        <p class="text-gold text-xs font-bold tracking-[0.3em] uppercase mb-4">• Our Team •</p>
-        <h1 class="font-serif text-5xl md:text-6xl text-white font-bold">Struktur Kepengurusan</h1>
     </header>
 
-    <main class="max-w-7xl mx-auto px-6 py-20 space-y-32">
-        
-        <!-- PENGURUS INTI -->
-        <section>
-            <div class="text-center mb-14">
-                <h2 class="font-serif text-3xl text-gold font-bold mb-4">Pengurus Inti</h2>
-                <div class="w-16 h-[1px] bg-white/20 mx-auto"></div>
+    <main class="page-main" id="main-content">
+        <header class="page-heading">
+            <div class="container">
+                <p class="eyebrow">KMMK Unpad</p>
+                <h1>Struktur Kepengurusan</h1>
+                <p>Kenali pengurus inti dan tim yang menjalankan program KMMK Unpad.</p>
             </div>
-            
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-                <!-- Profil Card Petinggi -->
-                <div class="text-center group">
-                    <div class="overflow-hidden rounded-md border border-white/10 mb-4 bg-card aspect-[3/4]">
-                        <img src="assets/img/profil/ketua.jpg" alt="Ketua Umum" class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition duration-500">
-                    </div>
-                    <h3 class="font-serif font-bold text-lg text-white">Ginan Abda Rahman</h3>
-                    <p class="text-gold text-[10px] font-bold uppercase tracking-widest mt-2 mb-1">Ketua Umum</p>
-                    <p class="text-gray-500 text-[11px]">Fakultas Ilmu Budaya • 2023</p>
-                </div>
-                <!-- Card Sekjen -->
-                <div class="text-center group">
-                    <div class="overflow-hidden rounded-md border border-white/10 mb-4 bg-card aspect-[3/4]">
-                        <img src="assets/img/profil/sekjen.jpg" alt="Sekjen" class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition duration-500">
-                    </div>
-                    <h3 class="font-serif font-bold text-lg text-white">Nama Sekjen</h3>
-                    <p class="text-gold text-[10px] font-bold uppercase tracking-widest mt-2 mb-1">Sekretaris Jenderal</p>
-                    <p class="text-gray-500 text-[11px]">Fakultas Ekonomi • 2023</p>
-                </div>
-                <!-- Card Koor -->
-                <div class="text-center group">
-                    <div class="overflow-hidden rounded-md border border-white/10 mb-4 bg-card aspect-[3/4]">
-                        <img src="assets/img/profil/koorakhwat.jpg" alt="Koor Akhwat" class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition duration-500">
-                    </div>
-                    <h3 class="font-serif font-bold text-lg text-white">Nama Koor</h3>
-                    <p class="text-gold text-[10px] font-bold uppercase tracking-widest mt-2 mb-1">Koor Akhwat</p>
-                    <p class="text-gray-500 text-[11px]">Fakultas Farmasi • 2023</p>
-                </div>
-            </div>
-        </section>
+        </header>
 
-        <!-- PROFIL DEPARTEMEN -->
-        <section>
-            <div class="text-center mb-16">
-                <h2 class="font-serif text-4xl text-white font-bold mb-4">Profil Departemen</h2>
-                <div class="w-16 h-[2px] bg-gold mx-auto"></div>
-            </div>
-
-            <!-- DEPARTEMEN 1: Hubungan Eksternal -->
-            <div class="bg-card border border-white/10 rounded-lg p-8 md:p-12 mb-16 shadow-2xl">
-                
-                <!-- LAYOUT BARU: Teks Kiri, Foto Bersama Kanan -->
-                <div class="grid md:grid-cols-2 gap-12 items-center mb-14">
-                    <div class="text-left">
-                        <h3 class="font-serif text-3xl text-white font-bold mb-4 border-l-2 border-gold pl-4">Departemen Hubungan Eksternal</h3>
-                        <p class="text-gray-400 leading-relaxed text-sm md:text-base font-light text-justify pl-4">
-                            Departemen Hubungan Eksternal (Hubeks) bertanggung jawab dalam menjalin, menjaga, dan memperluas relasi KMMK Unpad dengan stakeholder luar kampus, alumni, serta lembaga-lembaga strategis lainnya demi terciptanya sinergi dan kolaborasi yang berdampak nyata.
-                        </p>
-                    </div>
-                    <!-- Foto Bersama Departemen -->
-                    <div class="w-full rounded-md overflow-hidden border border-white/10 bg-[#0f0f0f]">
-                        <img src="assets/img/profil/hubeks/fotobersama.jpg" alt="Foto Bersama Hubeks" class="w-full h-full object-cover aspect-[16/9] md:aspect-[4/3] grayscale hover:grayscale-0 transition duration-700">
-                    </div>
+        <div class="container content-section">
+            <section aria-labelledby="core-team">
+                <h2 class="subheading" id="core-team">Pengurus Inti</h2>
+                <div class="profile-grid">
+                    <article class="profile-card">
+                        <div class="profile-card__image">
+                            <img src="assets/img/fotoKetum.png" alt="Foto Ketua Umum" data-placeholder-path="assets/img/fotoKetum.png" data-placeholder-label="Foto Ketua Umum">
+                        </div>
+                        <h3>Ginan Abda Rahman</h3>
+                        <p class="profile-card__role">Ketua Umum</p>
+                        <p class="profile-card__meta">Fakultas Ilmu Budaya &bull; 2023</p>
+                    </article>
+                    <article class="profile-card">
+                        <div class="profile-card__image">
+                            <img src="assets/img/fotoSekjen.png" alt="Foto Sekretaris Jenderal" data-placeholder-path="assets/img/fotoSekjen.png" data-placeholder-label="Foto Sekretaris Jenderal">
+                        </div>
+                        <h3>Nama Sekjen</h3>
+                        <p class="profile-card__role">Sekretaris Jenderal</p>
+                        <p class="profile-card__meta">Fakultas Ekonomi &bull; 2023</p>
+                    </article>
+                    <article class="profile-card">
+                        <div class="profile-card__image">
+                            <img src="assets/img/fotoKoorAkhwat.png" alt="Foto Koordinator Akhwat" data-placeholder-path="assets/img/fotoKoorAkhwat.png" data-placeholder-label="Foto Koordinator Akhwat">
+                        </div>
+                        <h3>Nama Koor</h3>
+                        <p class="profile-card__role">Koor Akhwat</p>
+                        <p class="profile-card__meta">Fakultas Farmasi &bull; 2023</p>
+                    </article>
                 </div>
+            </section>
 
-                <!-- Grid Staf Bawahnya -->
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-white/5 pt-10">
-                    <!-- Staff Kadep -->
-                    <div class="flex flex-col items-center p-4 bg-dark rounded-md border border-white/5">
-                        <img src="assets/img/profil/pr/hubeks/kadep.png" alt="Kadep" class="w-full aspect-square object-cover mb-4 rounded-sm bg-[#111]">
-                        <h4 class="font-serif font-bold text-md text-white">M. Firdaus Daffa Rachman</h4>
-                        <p class="text-gold text-[9px] font-bold uppercase tracking-widest mt-1 mb-1">Kepala Departemen</p>
-                        <p class="text-gray-600 text-[10px]">Fikom • 2024</p>
-                    </div>
-                    <!-- Staff Wakadep -->
-                    <div class="flex flex-col items-center p-4 bg-dark rounded-md border border-white/5">
-                        <img src="assets/img/profil/pr/hubeks/wakadep.png" alt="Wakadep" class="w-full aspect-square object-cover mb-4 rounded-sm bg-[#111]">
-                        <h4 class="font-serif font-bold text-md text-white">Fatihah Atha</h4>
-                        <p class="text-gold text-[9px] font-bold uppercase tracking-widest mt-1 mb-1">Wakil Kepala</p>
-                        <p class="text-gray-600 text-[10px]">Keperawatan • 2024</p>
-                    </div>
-                    <!-- Staff Biasa 1 -->
-                    <div class="flex flex-col items-center p-4 bg-dark rounded-md border border-white/5">
-                        <img src="assets/img/profil/pr/hubeks/asma.png" alt="Asma" class="w-full aspect-square object-cover mb-4 rounded-sm bg-[#111]">
-                        <h4 class="font-serif font-bold text-md text-white">Asma Nabila</h4>
-                        <p class="text-gray-400 text-[9px] font-bold uppercase tracking-widest mt-1 mb-1">Staff</p>
-                        <p class="text-gray-600 text-[10px]">Faperta • 2025</p>
-                    </div>
-                    <!-- Staff Biasa 2 -->
-                    <div class="flex flex-col items-center p-4 bg-dark rounded-md border border-white/5">
-                        <img src="assets/img/profil/hubeks/ghifari.png" alt="Ghifari" class="w-full aspect-square object-cover mb-4 rounded-sm bg-[#111]">
-                        <h4 class="font-serif font-bold text-md text-white">Ghifari Rahman</h4>
-                        <p class="text-gray-400 text-[9px] font-bold uppercase tracking-widest mt-1 mb-1">Staff</p>
-                        <p class="text-gray-600 text-[10px]">FTG • 2025</p>
-                    </div>
+            <section aria-labelledby="department-profiles">
+                <div class="section-heading">
+                    <p class="section-kicker">Tim dan bidang kerja</p>
+                    <h2 id="department-profiles">Profil Departemen</h2>
                 </div>
-            </div>
-
-            <!-- Anda bisa copy div class="bg-card..." di atas untuk menambah Departemen lainnya -->
-
-        </section>
+                <article class="department-panel">
+                    <div class="department-intro">
+                        <div>
+                            <h3>Departemen Hubungan Eksternal</h3>
+                            <p>Departemen Hubungan Eksternal (Hubeks) bertanggung jawab dalam menjalin, menjaga, dan memperluas relasi KMMK Unpad dengan stakeholder luar kampus, alumni, serta lembaga-lembaga strategis lainnya demi terciptanya sinergi dan kolaborasi yang berdampak nyata.</p>
+                        </div>
+                        <div class="department-photo">
+                            <img src="assets/img/fotoHubeks.png" alt="Foto bersama Departemen Hubungan Eksternal" data-placeholder-path="assets/img/fotoHubeks.png" data-placeholder-label="Foto bersama Hubeks">
+                        </div>
+                    </div>
+                    <div class="staff-grid">
+                        <article class="staff-card">
+                            <div class="staff-card__image"><img src="assets/img/profil/pr/hubeks/kadep.png" alt="M. Firdaus Daffa Rachman" data-placeholder-path="assets/img/profil/pr/hubeks/kadep.png" data-placeholder-label="Foto Kepala Departemen Hubeks"></div>
+                            <h4>M. Firdaus Daffa Rachman</h4>
+                            <p class="profile-card__role">Kepala Departemen</p>
+                            <p class="profile-card__meta">Fikom &bull; 2024</p>
+                        </article>
+                        <article class="staff-card">
+                            <div class="staff-card__image"><img src="assets/img/profil/pr/hubeks/wakadep.png" alt="Fatihah Atha" data-placeholder-path="assets/img/profil/pr/hubeks/wakadep.png" data-placeholder-label="Foto Wakil Kepala Departemen Hubeks"></div>
+                            <h4>Fatihah Atha</h4>
+                            <p class="profile-card__role">Wakil Kepala</p>
+                            <p class="profile-card__meta">Keperawatan &bull; 2024</p>
+                        </article>
+                        <article class="staff-card">
+                            <div class="staff-card__image"><img src="assets/img/profil/pr/hubeks/asma.png" alt="Asma Nabila" data-placeholder-path="assets/img/profil/pr/hubeks/asma.png" data-placeholder-label="Foto Asma Nabila"></div>
+                            <h4>Asma Nabila</h4>
+                            <p class="profile-card__role">Staff</p>
+                            <p class="profile-card__meta">Faperta &bull; 2025</p>
+                        </article>
+                        <article class="staff-card">
+                            <div class="staff-card__image"><img src="assets/img/profil/pr/hubeks/ghifari.png" alt="Ghifari Rahman" data-placeholder-path="assets/img/profil/pr/hubeks/ghifari.png" data-placeholder-label="Foto Ghifari Rahman"></div>
+                            <h4>Ghifari Rahman</h4>
+                            <p class="profile-card__role">Staff</p>
+                            <p class="profile-card__meta">FTG &bull; 2025</p>
+                        </article>
+                    </div>
+                </article>
+            </section>
+        </div>
     </main>
 
+    <footer class="site-footer"><div class="container footer-inner"><div><p class="footer-brand">KMMK Universitas Padjadjaran</p><p class="footer-tagline">#BenahiBersama</p></div><p class="footer-copy">&copy; <span data-current-year>2026</span> KMMK Unpad. All rights reserved.</p></div></footer>
+    <script src="script.js"></script>
 </body>
 </html>
